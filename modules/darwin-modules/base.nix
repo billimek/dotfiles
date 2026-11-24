@@ -61,6 +61,7 @@
             pkgs.git
             pkgs.vim
             pkgs.home-manager
+            pkgs.docker-credential-helpers
             # TEMP-PATCH: nixos-26.05 has nix-output-monitor 2.1.8; nh gets unstable (2.2.0+) nom
             (pkgs.nh.override { nix-output-monitor = pkgs-unstable.nix-output-monitor; })
             inputs.opnix.packages.${pkgs.stdenv.hostPlatform.system}.default

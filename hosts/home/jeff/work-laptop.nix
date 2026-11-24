@@ -51,7 +51,6 @@ in
       nodejs
       python3
       python311Packages.pyyaml # needed for yaml parsing
-      rancher
       terminal-notifier # send notifications to macOS notification center
       temurin-bin
       terraform
