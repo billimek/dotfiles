@@ -272,11 +272,11 @@
         "nixpkgs": "nixpkgs_3"
       },
       "locked": {
-        "lastModified": 1795018746,
-        "narHash": "sha256-glQAHvZGgBVjzGIWgIZYSf3X10gvtO2LPR4rtyP/Soc=",
+        "lastModified": 1795505195,
+        "narHash": "sha256-HoBMYHQYxai9NTe3ED6MrZwo2S56ocxgMwTgwmybjJM=",
         "owner": "nixos",
         "repo": "nixos-hardware",
-        "rev": "33475966110df258f52d05ec4d4cd6394637cbb9",
+        "rev": "ff49dbf39553717ac8e0f4d5085fa0ca10c1031f",
         "type": "github"
       },
       "original": {
@@ -698,11 +698,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1795078295,
-        "narHash": "sha256-eQ7rcZ6MZX677WLaRjR51M9JlzzxfNFwA7D27jXfd3k=",
+        "lastModified": 1795510555,
+        "narHash": "sha256-9gRZaVYG8vunoUlCy1ccrZyELp1EfhQLbAf7T4sU9hY=",
         "owner": "ivankovic",
         "repo": "omnidiff",
-        "rev": "e863e49820c492fab2fc33da7a791235ce637f3f",
+        "rev": "5ca13a6e5cb1f869741a1db26fb62f22fc02354e",
         "type": "github"
       },
       "original": {
@@ -782,11 +782,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1795450130,
-        "narHash": "sha256-y9i0oWMztcmDJ+QOqfedWYftqbK8bY+vSUnuopgt2zg=",
+        "lastModified": 1795513031,
+        "narHash": "sha256-Yud/4V6Hx6lzhx6gPtr0rQveReIr/+32pwM89OPuXjw=",
         "owner": "nklmilojevic",
         "repo": "sofka",
-        "rev": "a3434b747d129c848e3f51776ac5a69bb0812131",
+        "rev": "81a00c3102a52dbd72320ba49b670cf5f74ec394",
         "type": "github"
       },
       "original": {
@@ -899,11 +899,11 @@
         "zmx-src-main": "zmx-src-main"
       },
       "locked": {
-        "lastModified": 1795034180,
-        "narHash": "sha256-UupX1zAJwhb+HlM5P2muSd6D7rFPqqcrKQOa0zEo8Dc=",
+        "lastModified": 1795479833,
+        "narHash": "sha256-/PStbJsDqdpGXohWnvcLAhVjIFZjOAb5uU6/h7ofntU=",
         "owner": "thrawny",
         "repo": "zmx-flake",
-        "rev": "0c9f8f15fe57561fba3f062a21f31f44b8a2f98f",
+        "rev": "4bc71fd6ed05a9a7ebf27ae05bf946111b791cfa",
         "type": "github"
       },
       "original": {
@@ -932,11 +932,11 @@
     "zmx-src-main": {
       "flake": false,
       "locked": {
-        "lastModified": 1795011515,
-        "narHash": "sha256-sprTmbYs721u/cd0FuxQYOIpRr0UlWCrWZD037Xwdy0=",
+        "lastModified": 1795453074,
+        "narHash": "sha256-GtCPsPdNPN8qaAcXYbbxA+7QVZCklhtPKm265SLazB0=",
         "owner": "neurosnap",
         "repo": "zmx",
-        "rev": "84a6e1f772915c3ca081e13b85e6662013daa406",
+        "rev": "6813d335d359ee807e69153ef25109a09101d5f0",
         "type": "github"
       },
       "original": {
