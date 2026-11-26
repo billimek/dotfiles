@@ -272,11 +272,11 @@
         "nixpkgs": "nixpkgs_3"
       },
       "locked": {
-        "lastModified": 1795549782,
-        "narHash": "sha256-0mlYwyAv7lUDD6HBgPMqBXjMcIfIZBsLryNnkspeIGs=",
+        "lastModified": 1795690694,
+        "narHash": "sha256-9QjYnidlKg7EtcPkr07D3epP7I1WuVBfA5nk47+I5dc=",
         "owner": "nixos",
         "repo": "nixos-hardware",
-        "rev": "97a30ee0974b815496bec7b136af6b945bd65aef",
+        "rev": "ec39df522f291a1da3bee80d3ff67d99c57a17b0",
         "type": "github"
       },
       "original": {
@@ -698,11 +698,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1795604586,
-        "narHash": "sha256-PlRd3K9bFT2NMy0CcZIEN6k+s2nkntGrbTtgKXpScaw=",
+        "lastModified": 1795691773,
+        "narHash": "sha256-ykY8mxBcfUCrUA3cVmKslGbXpn9pF1mnvUkNVu7Xqlc=",
         "owner": "ivankovic",
         "repo": "omnidiff",
-        "rev": "b6f0a0b48a9a5240843652d3f0d47f8fd2452376",
+        "rev": "25038430c717ecba79dce09c857e17c8c02f2be2",
         "type": "github"
       },
       "original": {
@@ -782,11 +782,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1795611395,
-        "narHash": "sha256-N9u/v/pcBToekkuAWj0m/hjj1hqIQu3a+d/9mN9mzOI=",
+        "lastModified": 1795629895,
+        "narHash": "sha256-/sF1xYc6nLozO22EAQo1+Gl3OwfAqv2lCkDfann+x2Y=",
         "owner": "nklmilojevic",
         "repo": "sofka",
-        "rev": "46e13c4d7183205cf2f54fa785fee0295f1fe77c",
+        "rev": "dd0b4ee04b9c1443fba1e87ec4a475af3d0a8255",
         "type": "github"
       },
       "original": {
