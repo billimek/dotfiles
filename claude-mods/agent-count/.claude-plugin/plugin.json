@@ -1,0 +1,5 @@
+{
+  "name": "agent-count",
+  "version": "0.1.0",
+  "description": "Show the number of active subagents in the status line"
+}
