@@ -44,6 +44,7 @@ in
         "printcap name" = "/dev/null";
         "bind interfaces only" = "yes";
         "interfaces" = "lo br0 tailscale0";
+        "server multi channel support" = "no";
         "vfs objects" = "catia fruit streams_xattr";
         "fruit:aapl" = "yes";
         "fruit:posix" = "yes";
