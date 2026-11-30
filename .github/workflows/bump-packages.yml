@@ -23,10 +23,11 @@ jobs:
       # Package list is discovered from packages/*.nix, not hardcoded here --
       # see scripts/update-packages.sh for why nix-update alone isn't enough
       # for the hand-rolled prebuilt-binary packages.
+      # TEMP-PATCH: Nix 2.35.6 + nix-update fails with 'opening file "...-source": No such file or directory'
       - name: Update pinned packages
         id: bump
         run: |
-          nix shell nixpkgs#nix-update nixpkgs#jq nixpkgs#sd \
+          nix shell --inputs-from . nixpkgs#nix-update nixpkgs#jq nixpkgs#sd \
             -c bash scripts/update-packages.sh
 
       - uses: actions/upload-artifact@v6
