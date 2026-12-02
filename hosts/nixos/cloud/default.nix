@@ -42,6 +42,11 @@
     enableIPv6 = false;
   };
 
+  services.tailscale = {
+    useRoutingFeatures = "both";
+    extraSetFlags = [ "--advertise-exit-node" ];
+  };
+
   # Allow wheel group to use sudo without password
   security.sudo.wheelNeedsPassword = false;
 
