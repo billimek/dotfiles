@@ -23,7 +23,8 @@
         homebrew = {
           enable = true;
           onActivation.autoUpdate = true;
-          onActivation.upgrade = false;
+          onActivation.upgrade = true;
+          greedyCasks = true;
           onActivation.cleanup = "uninstall";
           onActivation.extraFlags = [ "--force" ];
           global.brewfile = true;
