@@ -62,7 +62,6 @@
       "prismlauncher"
       "slack"
       "steam"
-      "VIA"
       "wowup-cf"
       "zoom"
     ];

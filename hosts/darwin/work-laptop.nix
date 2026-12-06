@@ -33,7 +33,6 @@ in {
       "gather"
       "windows-app"
       "obsidian"
-      "VIA"
       "zed"
     ];
     masApps = {};
