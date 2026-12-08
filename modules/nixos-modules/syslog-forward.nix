@@ -6,16 +6,16 @@ let
 in
 {
   options.modules.syslog-forward = {
-    enable = lib.mkEnableOption "Forward journald logs over UDP syslog (RFC5424)";
+    enable = lib.mkEnableOption "Forward journald logs over TCP syslog (RFC5424)";
     target = lib.mkOption {
       type = lib.types.str;
       default = "10.0.6.58";
-      description = "Destination host/IP for syslog UDP packets.";
+      description = "Destination host/IP for syslog messages.";
     };
     port = lib.mkOption {
       type = lib.types.port;
       default = 514;
-      description = "Destination UDP port.";
+      description = "Destination TCP port.";
     };
   };
 
@@ -30,7 +30,7 @@ in
         destination d_remote {
           syslog(
             "${cfg.target}"
-            transport("udp")
+            transport("tcp")
             port(${toString cfg.port})
           );
         };
