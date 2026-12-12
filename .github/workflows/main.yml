@@ -17,6 +17,9 @@ jobs:
       - uses: actions/checkout@v5
 
       - uses: DeterminateSystems/nix-installer-action@main
+        with:
+          # TEMP-PATCH: Determinate Nix 3.25.0 uploads fail on ncps with 'unknown key Provenance'
+          source-tag: v3.24.5
 
       - run: nix flake update
 
@@ -95,6 +98,8 @@ jobs:
       # every leg for consistency.
       - uses: DeterminateSystems/nix-installer-action@main
         with:
+          # TEMP-PATCH: Determinate Nix 3.25.0 uploads fail on ncps with 'unknown key Provenance'
+          source-tag: v3.24.5
           extra-conf: |
             extra-substituters = https://cloud.drake-eel.ts.net:8443 https://zmx.cachix.org https://nix-community.cachix.org https://nixpkgs-unfree.cachix.org https://cache.saumon.network/proxmox-nixos
             extra-trusted-public-keys = ${{ secrets.NCPS_PUBLIC_KEY }} zmx.cachix.org-1:9E7zdDiSiG9PnSl8RFHbZ3AW2NmIy/7SPK9rRwed7r4= nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs= nixpkgs-unfree.cachix.org-1:hqvoInulhbV4nJ9yJOEr+4wxhDV4xq2d1DK7S6Nj6rs= proxmox-nixos:D9RYSWpQQC/msZUWphOY2I5RLH5Dd6yQcaHIuug7dWM=

@@ -19,6 +19,9 @@ jobs:
       - uses: actions/checkout@v5
 
       - uses: DeterminateSystems/nix-installer-action@main
+        with:
+          # TEMP-PATCH: Determinate Nix 3.25.0 uploads fail on ncps with 'unknown key Provenance'
+          source-tag: v3.24.5
 
       # Package list is discovered from packages/*.nix, not hardcoded here --
       # see scripts/update-packages.sh for why nix-update alone isn't enough
@@ -95,6 +98,8 @@ jobs:
       # every leg for consistency.
       - uses: DeterminateSystems/nix-installer-action@main
         with:
+          # TEMP-PATCH: Determinate Nix 3.25.0 uploads fail on ncps with 'unknown key Provenance'
+          source-tag: v3.24.5
           extra-conf: |
             extra-substituters = https://cloud.drake-eel.ts.net:8443 https://zmx.cachix.org
             extra-trusted-public-keys = ${{ secrets.NCPS_PUBLIC_KEY }} zmx.cachix.org-1:9E7zdDiSiG9PnSl8RFHbZ3AW2NmIy/7SPK9rRwed7r4=
