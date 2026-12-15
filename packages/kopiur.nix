@@ -5,7 +5,7 @@
 }:
 let
   pname = "kopiur";
-  version = "0.11.4";
+  version = "0.11.6";
 
   selectSystem =
     attrs:
@@ -20,10 +20,10 @@ let
   };
 
   hash = selectSystem {
-    x86_64-linux = "sha256-FQ6Tk3kxdsu5J2DsoZT/XU6m6lg9NLMGKh3r26gSGvQ=";
-    aarch64-linux = "sha256-1/dlVZrCCPyJ0IFztFT0CMPjKH+Y/XkP5CAgpjPyspU=";
-    x86_64-darwin = "sha256-iSSYPsUy2ws7DU9dca5lp3Fu9CPx8ymL6HnWNghGIFQ=";
-    aarch64-darwin = "sha256-AC4QQBaNT9l4n+GXrVU92RWd63Mud9WEE76Kbbm7n0Y=";
+    x86_64-linux = "sha256-0LZYU6Jb0iiN2BygD1OWhhw0Ga95xBHkPoM1OAAIM60=";
+    aarch64-linux = "sha256-aTPLr7kWdpD/yPg6X4cK4CMLdIpb3jxcgjmweoGcHQQ=";
+    x86_64-darwin = "sha256-/D9EnHrlhGqeIZ9rWmv1AmAAHjgSD5ybnvBnLE3bxHg=";
+    aarch64-darwin = "sha256-AINw2chnDgDQY+eWh9LBdBCjorqN9LaempsFmPvIPAM=";
   };
 in
 stdenvNoCC.mkDerivation {
