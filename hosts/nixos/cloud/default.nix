@@ -15,6 +15,7 @@
   modules = {
     # Feature modules
     auto-upgrade.enable = true;
+    cdn-probe.enable = true;
     docker.enable = true;
     fish.enable = true;
     gatus.enable = true;
@@ -27,6 +28,12 @@
     opnix.enable = true;
     qemu.enable = true;
     reboot-required.enable = true;
+    syslog-forward = {
+      enable = true;
+      target = "vlogs-syslog.drake-eel.ts.net:514";
+      notBefore = "1797544165";
+    };
+    vmagent.enable = true;
     vscode-server.enable = true;
 
     # User
