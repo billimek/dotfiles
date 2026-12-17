@@ -23,6 +23,13 @@
 * in IPMI, set fan control to "standard speed" to avoid blasting the fans at 100%
 * to adjust the fan speed alerting thresholds for larger slower fans, use `sudo ipmitool sensor thresh CPU_FAN1 lower 300 300 400` to set the lower, upper, and critical thresholds for the fan speed sensor
 
+### iGPU for k8s-a (VM 502)
+
+* VM 502 gets the host's Coffee Lake iGPU as a GVT-g vGPU: `hostpci0: 0000:00:02.0,mdev=i915-GVTg_V5_1,pcie=1`. The host side (`i915.enable_gvt=1`, `i915.disable_display=1`, `kvmgt`/`mdev` modules) is in `hardware-configuration.nix`.
+* The host is headless (`i915.disable_display=1`), so the vGPU inherits PCI class 0x0380, but the Intel DRA driver only accepts 0x030000. The VM therefore also needs `args: -set device.hostpci0.x-pci-class-code=0x030000`. Without it the driver logs "No supported devices detected" and publishes no devices.
+* Both lines live in the Proxmox VM config (`/etc/pve/qemu-server/502.conf`), not in this repo, so a VM rebuild or restore must re-add them.
+* GVT-g is deprecated upstream. If a kernel update drops it, `/sys/bus/pci/devices/0000:00:02.0/mdev_supported_types` will be empty; check that first.
+
 It is installed with the NixOS iso installation media.  These are the steps initially taken to install NixOS, though once the config is setup it can just be re-used for future re-installs if needed. This assumes you have booted into a NixOS install image from a USB stick and that we will be using systemd-boot.  Following the [manual installation steps](https://nixos.org/manual/nixos/stable/index.html#sec-installation-manual):
 
 root shell and set password to continue from ssh session:
