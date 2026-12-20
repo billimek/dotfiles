@@ -24,9 +24,8 @@
           enable = true;
           onActivation.autoUpdate = true;
           onActivation.upgrade = true;
-          greedyCasks = true;
           onActivation.cleanup = "uninstall";
-          onActivation.extraFlags = [ "--force" ];
+          onActivation.extraEnv.HOMEBREW_NO_UPGRADE_AUTO_UPDATES_CASKS = "1";
           global.brewfile = true;
           brews = [
             "mas"
