@@ -16,35 +16,30 @@
     "usb_storage"
     "sd_mod"
   ];
-  boot.initrd.kernelModules = [ ];
+  # Bind the Coffee Lake iGPU to vfio-pci at boot for whole-device passthrough to
+  # k8s-a (VM 502). Replaces GVT-g (kvmgt/mdev): its host-side gvt workload thread
+  # deadlocked in i915 when the guest reset its vGPU, hanging QEMU until a host reboot.
+  # The host is headless (console is the ASPEED BMC), so it does not need the iGPU.
+  boot.initrd.kernelModules = [
+    "vfio_pci"
+    "vfio"
+    "vfio_iommu_type1"
+  ];
+  boot.blacklistedKernelModules = [ "i915" ];
   boot.kernel.sysctl = {
     "vm.swappiness" = 1;
   };
   boot.kernelModules = [
     "kvm-intel"
     "usb_storage"
-    "kvmgt"
-    "vfio-iommu-type1"
-    "mdev"
   ];
   boot.extraModulePackages = [ ];
 
   boot.kernelParams = [
-    "i915.disable_display=1"
-    "i915.enable_gvt=1"
     "intel_iommu=on"
     "iommu=pt"
+    "vfio-pci.ids=8086:3e92"
   ];
-
-  # disabling as it conflicts with proxmox using mediated gpu passthrough
-  # virtualisation.kvmgt.vgpus = {
-  #   "i915-GVTg_V5_8" = {
-  #     uuid = [
-  #       "9f905394-d4d7-11ee-9a00-937582b91b7c"
-  #       "31cb043a-d4e1-11ee-9357-7b7a0730baf4"
-  #     ]; # uuid generated with 'nix shell nixpkgs#libossp_uuid -c uuid'
-  #   };
-  # };
 
   boot.loader = {
     systemd-boot.enable = true;
