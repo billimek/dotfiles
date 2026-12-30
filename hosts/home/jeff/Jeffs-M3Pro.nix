@@ -12,25 +12,26 @@ let
     "3.13"
     "unifi-network-mcp==0.57.4"
   ];
-  unifiMcpEnv = [
-    "UNIFI_HOST=unifi.eviljungle.com"
-    "UNIFI_PORT=443"
-    "UNIFI_CONTROLLER_TYPE=direct"
-    "UNIFI_VERIFY_SSL=true"
-    "UNIFI_POLICY_NETWORK_CREATE=true"
-    "UNIFI_POLICY_NETWORK_UPDATE=true"
-    "UNIFI_POLICY_NETWORK_DELETE=false"
-  ];
+  unifiMcpEnv = {
+    UNIFI_HOST = "unifi.eviljungle.com";
+    UNIFI_PORT = "443";
+    UNIFI_CONTROLLER_TYPE = "direct";
+    UNIFI_VERIFY_SSL = "true";
+    UNIFI_POLICY_NETWORK_CREATE = "true";
+    UNIFI_POLICY_NETWORK_UPDATE = "true";
+    UNIFI_POLICY_NETWORK_DELETE = "false";
+  };
+  unifiMcpUsername = "$(${pkgs._1password-cli}/bin/op read op://nix/unifi-mcp/username)";
+  unifiMcpPassword = "$(${pkgs._1password-cli}/bin/op read op://nix/unifi-mcp/password)";
 
-  # Claude Desktop launcher: reads the credentials from 1Password at start
-  unifiMcpDesktop = pkgs.writeShellScript "unifi-mcp-desktop" ''
-    set -eu
-    ${lib.concatMapStringsSep "\n" (e: "export ${lib.escapeShellArg e}") unifiMcpEnv}
-    UNIFI_USERNAME="$(${pkgs._1password-cli}/bin/op read op://nix/unifi-mcp/username)"
-    UNIFI_PASSWORD="$(${pkgs._1password-cli}/bin/op read op://nix/unifi-mcp/password)"
-    export UNIFI_USERNAME UNIFI_PASSWORD
-    exec ${unifiMcpCommand} ${lib.escapeShellArgs unifiMcpArgs}
-  '';
+  # Claude Desktop entry without credentials, which are added at activation
+  unifiMcpDesktop = pkgs.writeText "unifi-mcp-desktop.json" (
+    builtins.toJSON {
+      command = unifiMcpCommand;
+      args = unifiMcpArgs;
+      env = unifiMcpEnv;
+    }
+  );
 in
 {
   # Enable optional feature modules
@@ -66,9 +67,9 @@ in
     claude-code.extraMcpServers.unifi = {
       command = unifiMcpCommand;
       args = unifiMcpArgs;
-      env = unifiMcpEnv ++ [
-        "UNIFI_USERNAME=$(${pkgs._1password-cli}/bin/op read op://nix/unifi-mcp/username)"
-        "UNIFI_PASSWORD=$(${pkgs._1password-cli}/bin/op read op://nix/unifi-mcp/password)"
+      env = lib.mapAttrsToList (name: value: "${name}=${value}") unifiMcpEnv ++ [
+        "UNIFI_USERNAME=${unifiMcpUsername}"
+        "UNIFI_PASSWORD=${unifiMcpPassword}"
       ];
     };
   };
@@ -84,10 +85,17 @@ in
     activation.claudeDesktopMcpServers = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
       config="$HOME/Library/Application Support/Claude/claude_desktop_config.json"
       if [ -f "$config" ]; then
+        # Separate assignments so a failed `op read` fails the switch
+        username="${unifiMcpUsername}"
+        password="${unifiMcpPassword}"
         tmp="$(mktemp "$config.XXXXXX")"
-        ${pkgs.jq}/bin/jq '.mcpServers.unifi = {command: "${unifiMcpDesktop}", args: []}' "$config" >"$tmp"
+        UNIFI_USERNAME="$username" UNIFI_PASSWORD="$password" ${pkgs.jq}/bin/jq \
+          --slurpfile server ${unifiMcpDesktop} \
+          '.mcpServers.unifi = ($server[0] | .env += (env | {UNIFI_USERNAME, UNIFI_PASSWORD}))' \
+          "$config" >"$tmp"
         $DRY_RUN_CMD mv "$tmp" "$config"
         rm -f "$tmp"
+        unset username password
       fi
     '';
   };
