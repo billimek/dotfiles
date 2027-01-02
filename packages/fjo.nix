@@ -9,7 +9,7 @@
 rustPlatform.buildRustPackage rec {
   pname = "fjo";
   # No tagged release yet (repo created 2026-09-13); pinned to latest main.
-  version = "0.3.5";
+  version = "0.4.1";
 
   src = fetchFromGitHub {
     owner = "perfectra1n";

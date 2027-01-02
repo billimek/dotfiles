@@ -6,28 +6,28 @@
 }:
 
 let
-  version = "0.65.0";
+  version = "0.66.0";
   plat =
     {
       "x86_64-linux" = {
         os = "linux";
         arch = "amd64";
-        sha256 = "sha256-yoFi40gfAMckXNm1DoLCUeCLzKevH5neJJI3sSaGHOA=";
+        sha256 = "sha256-CFijtH0bqHkMAULmYbeMPw6CO10qQE2Jm2FMZpPpYyI=";
       };
       "aarch64-linux" = {
         os = "linux";
         arch = "arm64";
-        sha256 = "sha256-ZKVKUG9VL6YNHVS2hRKRXLHJO0woEUSIcH296sCIQMQ=";
+        sha256 = "sha256-R7u7mGL643KL58VW78AK6/mn4DAGYLqJ2pqros5bwjs=";
       };
       "x86_64-darwin" = {
         os = "darwin";
         arch = "amd64";
-        sha256 = "sha256-/EKEMPWtoFGtTER9jl9yZTyDw2y7genN8q4Vwvckt3s=";
+        sha256 = "sha256-ViEAxHe2aGMGBelOIAzWCfVOmmfGCSWbHDgL9s/mH5Y=";
       };
       "aarch64-darwin" = {
         os = "darwin";
         arch = "arm64";
-        sha256 = "sha256-yIj16qQS44AmETmyvkKNDsinzDw9r6LbIYG3DC+6eAA=";
+        sha256 = "sha256-HV8FabxwJYeQyDQols7u/AMS5rMeqVTWvjrKih21Uoo=";
       };
     }
     .${stdenvNoCC.hostPlatform.system};
