@@ -6,6 +6,8 @@ on:
 
   workflow_dispatch:
 
+permissions: {}
+
 jobs:
   update:
     runs-on: ubuntu-latest
@@ -16,9 +18,9 @@ jobs:
       contents: read
 
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
 
-      - uses: DeterminateSystems/nix-installer-action@main
+      - uses: DeterminateSystems/nix-installer-action@3138316df39ed29be04236d7ffc686fa525866aa # v23
         with:
           # TEMP-PATCH: Determinate Nix 3.25.0 uploads fail on ncps with 'unknown key Provenance'
           source-tag: v3.24.5
@@ -33,7 +35,7 @@ jobs:
           nix shell --inputs-from . nixpkgs#nix-update nixpkgs#jq nixpkgs#sd \
             -c bash scripts/update-packages.sh
 
-      - uses: actions/upload-artifact@v6
+      - uses: actions/upload-artifact@v7
         with:
           name: packages-dir
           path: packages/
@@ -71,15 +73,15 @@ jobs:
               darwinConfigurations.Jeffs-M3Pro.config.system.build.toplevel
               homeConfigurations."jeff@Jeffs-M3Pro".activationPackage
     runs-on: ${{ matrix.runner }}
+    timeout-minutes: 90
     env:
       NCPS_HOST: cloud.drake-eel.ts.net:8443
-      NCPS_USER: ${{ secrets.NCPS_USER }}
-      NCPS_PASSWORD: ${{ secrets.NCPS_PASSWORD }}
+      HAS_NCPS: ${{ secrets.NCPS_PASSWORD != '' }}
 
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
 
-      - uses: actions/download-artifact@v7
+      - uses: actions/download-artifact@v8
         with:
           name: packages-dir
           path: packages/
@@ -96,7 +98,7 @@ jobs:
       # eDSRecordAlreadyExists); it's already the trusted installer for Darwin
       # hosts in this repo (see modules/darwin-modules/determinate.nix). Used on
       # every leg for consistency.
-      - uses: DeterminateSystems/nix-installer-action@main
+      - uses: DeterminateSystems/nix-installer-action@3138316df39ed29be04236d7ffc686fa525866aa # v23
         with:
           # TEMP-PATCH: Determinate Nix 3.25.0 uploads fail on ncps with 'unknown key Provenance'
           source-tag: v3.24.5
@@ -114,7 +116,10 @@ jobs:
           done
 
       - name: Push built packages to ncps
-        if: ${{ env.NCPS_PASSWORD != '' }}
+        if: ${{ env.HAS_NCPS == 'true' }}
+        env:
+          NCPS_USER: ${{ secrets.NCPS_USER }}
+          NCPS_PASSWORD: ${{ secrets.NCPS_PASSWORD }}
         run: |
           set -euo pipefail
           printf 'machine %s\nlogin %s\npassword %s\n' "${NCPS_HOST%%:*}" "$NCPS_USER" "$NCPS_PASSWORD" > "$RUNNER_TEMP/ncps.netrc"
@@ -139,6 +144,9 @@ jobs:
   commit:
     needs: eval
     runs-on: ubuntu-latest
+    concurrency:
+      group: commit-master
+      cancel-in-progress: false
 
     permissions:
       # Give the default GITHUB_TOKEN write permission to commit and push the
@@ -146,19 +154,20 @@ jobs:
       contents: write
 
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
 
       - name: Sync with latest master
         run: |
           git fetch origin master
+          git diff --exit-code --stat "$GITHUB_SHA" origin/master -- packages
           git reset --hard origin/master
 
-      - uses: actions/download-artifact@v7
+      - uses: actions/download-artifact@v8
         with:
           name: packages-dir
           path: packages/
 
-      - uses: stefanzweifel/git-auto-commit-action@v7
+      - uses: stefanzweifel/git-auto-commit-action@ba8f12b1ba51822476f48735ae8e6308bd9f8be6 # v7.3.1
         with:
           commit_message: Bump pinned packages
           branch: master
